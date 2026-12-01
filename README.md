@@ -84,6 +84,8 @@ These are automatic scores. My hand review covered v1's outlines, so v2 hasn't h
 2. Keep adding local training data, aimed at outline accuracy and tree-covered houses (62 of v1's remaining errors). Twenty local crops raised recall on every tile but didn't improve outlines, so the next batch should include more crops with trees and irregular roofs. Training data must stay outside the three test tiles so the comparison stays fair.
 3. Treat OSM as a reference, not ground truth. It had 21 errors or gaps across three small tiles. A pilot needs a reviewed reference set.
 
+The same approach works for other customers. [Here's a pilot proposal](docs/pilot_proposal.md) for a gas pipeline operator, which needs a yearly count of occupied buildings along its pipelines.
+
 ## Pipeline
 
 ```
