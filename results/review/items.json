@@ -1,0 +1,996 @@
+[
+ {
+  "id": "west_university_apartments__fp_0",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 0",
+  "area_m2": 2078.0
+ },
+ {
+  "id": "west_university_apartments__fp_2",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 2",
+  "area_m2": 4148.8
+ },
+ {
+  "id": "west_university_apartments__fp_6",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 6",
+  "area_m2": 930.1
+ },
+ {
+  "id": "west_university_apartments__fp_10",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 10",
+  "area_m2": 388.3
+ },
+ {
+  "id": "west_university_apartments__fp_11",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 11",
+  "area_m2": 1647.4
+ },
+ {
+  "id": "west_university_apartments__fp_14",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 14",
+  "area_m2": 1457.6
+ },
+ {
+  "id": "west_university_apartments__fp_24",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 24",
+  "area_m2": 1302.8
+ },
+ {
+  "id": "west_university_apartments__fp_35",
+  "tile": "west_university_apartments",
+  "kind": "fp",
+  "ref": "prediction 35",
+  "area_m2": 1777.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_155170364",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/155170364",
+  "area_m2": 1994.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_162003447",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/162003447",
+  "area_m2": 442.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_162003450",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/162003450",
+  "area_m2": 575.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_245580864",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/245580864",
+  "area_m2": 1252.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_245586427",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/245586427",
+  "area_m2": 444.8
+ },
+ {
+  "id": "west_university_apartments__miss_way_262898940",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/262898940",
+  "area_m2": 190.5
+ },
+ {
+  "id": "west_university_apartments__miss_way_262898941",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/262898941",
+  "area_m2": 250.3
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456559",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456559",
+  "area_m2": 363.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456563",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456563",
+  "area_m2": 370.7
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456564",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456564",
+  "area_m2": 398.7
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456565",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456565",
+  "area_m2": 457.8
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456566",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456566",
+  "area_m2": 61.8
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456567",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456567",
+  "area_m2": 109.4
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456568",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456568",
+  "area_m2": 411.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_277456569",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/277456569",
+  "area_m2": 166.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_313323473",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/313323473",
+  "area_m2": 388.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_313323474",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/313323474",
+  "area_m2": 346.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_313449520",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/313449520",
+  "area_m2": 428.7
+ },
+ {
+  "id": "west_university_apartments__miss_way_331314500",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/331314500",
+  "area_m2": 355.3
+ },
+ {
+  "id": "west_university_apartments__miss_way_375338242",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/375338242",
+  "area_m2": 494.1
+ },
+ {
+  "id": "west_university_apartments__miss_way_375338243",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/375338243",
+  "area_m2": 358.7
+ },
+ {
+  "id": "west_university_apartments__miss_way_375338244",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/375338244",
+  "area_m2": 307.1
+ },
+ {
+  "id": "west_university_apartments__miss_way_384961362",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/384961362",
+  "area_m2": 20.6
+ },
+ {
+  "id": "west_university_apartments__miss_way_385083705",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385083705",
+  "area_m2": 7.4
+ },
+ {
+  "id": "west_university_apartments__miss_way_385084509",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385084509",
+  "area_m2": 331.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_385227140",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385227140",
+  "area_m2": 37.6
+ },
+ {
+  "id": "west_university_apartments__miss_way_385227141",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385227141",
+  "area_m2": 107.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_385227144",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385227144",
+  "area_m2": 213.5
+ },
+ {
+  "id": "west_university_apartments__miss_way_385228083",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385228083",
+  "area_m2": 93.8
+ },
+ {
+  "id": "west_university_apartments__miss_way_385230046",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/385230046",
+  "area_m2": 99.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_387101322",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387101322",
+  "area_m2": 854.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_387101324",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387101324",
+  "area_m2": 990.1
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214648",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214648",
+  "area_m2": 33.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214649",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214649",
+  "area_m2": 35.3
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214650",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214650",
+  "area_m2": 62.1
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214651",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214651",
+  "area_m2": 59.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214652",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214652",
+  "area_m2": 127.7
+ },
+ {
+  "id": "west_university_apartments__miss_way_387214654",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/387214654",
+  "area_m2": 336.0
+ },
+ {
+  "id": "west_university_apartments__miss_way_680218392",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/680218392",
+  "area_m2": 12.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_705039406",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/705039406",
+  "area_m2": 74.6
+ },
+ {
+  "id": "west_university_apartments__miss_way_705039415",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/705039415",
+  "area_m2": 349.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_705039417",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/705039417",
+  "area_m2": 509.9
+ },
+ {
+  "id": "west_university_apartments__miss_way_705039418",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/705039418",
+  "area_m2": 133.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_1143808190",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/1143808190",
+  "area_m2": 1732.2
+ },
+ {
+  "id": "west_university_apartments__miss_way_1154878010",
+  "tile": "west_university_apartments",
+  "kind": "miss",
+  "ref": "way/1154878010",
+  "area_m2": 922.2
+ },
+ {
+  "id": "friendly_residential__fp_16",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 16",
+  "area_m2": 97.4
+ },
+ {
+  "id": "friendly_residential__fp_19",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 19",
+  "area_m2": 79.2
+ },
+ {
+  "id": "friendly_residential__fp_24",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 24",
+  "area_m2": 52.3
+ },
+ {
+  "id": "friendly_residential__fp_29",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 29",
+  "area_m2": 41.4
+ },
+ {
+  "id": "friendly_residential__fp_31",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 31",
+  "area_m2": 53.2
+ },
+ {
+  "id": "friendly_residential__fp_34",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 34",
+  "area_m2": 18.6
+ },
+ {
+  "id": "friendly_residential__fp_35",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 35",
+  "area_m2": 168.6
+ },
+ {
+  "id": "friendly_residential__fp_57",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 57",
+  "area_m2": 37.3
+ },
+ {
+  "id": "friendly_residential__fp_58",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 58",
+  "area_m2": 61.6
+ },
+ {
+  "id": "friendly_residential__fp_59",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 59",
+  "area_m2": 143.7
+ },
+ {
+  "id": "friendly_residential__fp_69",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 69",
+  "area_m2": 428.3
+ },
+ {
+  "id": "friendly_residential__fp_71",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 71",
+  "area_m2": 103.1
+ },
+ {
+  "id": "friendly_residential__fp_72",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 72",
+  "area_m2": 664.4
+ },
+ {
+  "id": "friendly_residential__fp_75",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 75",
+  "area_m2": 72.7
+ },
+ {
+  "id": "friendly_residential__fp_77",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 77",
+  "area_m2": 57.6
+ },
+ {
+  "id": "friendly_residential__fp_79",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 79",
+  "area_m2": 163.4
+ },
+ {
+  "id": "friendly_residential__fp_91",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 91",
+  "area_m2": 25.0
+ },
+ {
+  "id": "friendly_residential__fp_94",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 94",
+  "area_m2": 4.5
+ },
+ {
+  "id": "friendly_residential__fp_98",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 98",
+  "area_m2": 163.5
+ },
+ {
+  "id": "friendly_residential__fp_106",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 106",
+  "area_m2": 104.5
+ },
+ {
+  "id": "friendly_residential__fp_107",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 107",
+  "area_m2": 48.8
+ },
+ {
+  "id": "friendly_residential__fp_109",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 109",
+  "area_m2": 31.9
+ },
+ {
+  "id": "friendly_residential__fp_110",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 110",
+  "area_m2": 30.0
+ },
+ {
+  "id": "friendly_residential__fp_111",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 111",
+  "area_m2": 85.8
+ },
+ {
+  "id": "friendly_residential__fp_130",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 130",
+  "area_m2": 61.4
+ },
+ {
+  "id": "friendly_residential__fp_133",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 133",
+  "area_m2": 173.9
+ },
+ {
+  "id": "friendly_residential__fp_134",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 134",
+  "area_m2": 207.9
+ },
+ {
+  "id": "friendly_residential__fp_139",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 139",
+  "area_m2": 101.0
+ },
+ {
+  "id": "friendly_residential__fp_146",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 146",
+  "area_m2": 478.1
+ },
+ {
+  "id": "friendly_residential__fp_148",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 148",
+  "area_m2": 66.5
+ },
+ {
+  "id": "friendly_residential__fp_149",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 149",
+  "area_m2": 94.0
+ },
+ {
+  "id": "friendly_residential__fp_164",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 164",
+  "area_m2": 44.5
+ },
+ {
+  "id": "friendly_residential__fp_165",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 165",
+  "area_m2": 26.6
+ },
+ {
+  "id": "friendly_residential__fp_166",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 166",
+  "area_m2": 13.5
+ },
+ {
+  "id": "friendly_residential__fp_168",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 168",
+  "area_m2": 37.2
+ },
+ {
+  "id": "friendly_residential__fp_169",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 169",
+  "area_m2": 119.3
+ },
+ {
+  "id": "friendly_residential__fp_170",
+  "tile": "friendly_residential",
+  "kind": "fp",
+  "ref": "prediction 170",
+  "area_m2": 28.9
+ },
+ {
+  "id": "friendly_residential__miss_way_122083628",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083628",
+  "area_m2": 9.3
+ },
+ {
+  "id": "friendly_residential__miss_way_122083629",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083629",
+  "area_m2": 177.1
+ },
+ {
+  "id": "friendly_residential__miss_way_122083640",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083640",
+  "area_m2": 27.7
+ },
+ {
+  "id": "friendly_residential__miss_way_122083641",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083641",
+  "area_m2": 34.9
+ },
+ {
+  "id": "friendly_residential__miss_way_122083642",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083642",
+  "area_m2": 25.4
+ },
+ {
+  "id": "friendly_residential__miss_way_122083644",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122083644",
+  "area_m2": 26.1
+ },
+ {
+  "id": "friendly_residential__miss_way_122084726",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/122084726",
+  "area_m2": 36.7
+ },
+ {
+  "id": "friendly_residential__miss_way_865835363",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/865835363",
+  "area_m2": 101.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913019511",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913019511",
+  "area_m2": 53.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913019526",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913019526",
+  "area_m2": 47.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350415",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350415",
+  "area_m2": 219.3
+ },
+ {
+  "id": "friendly_residential__miss_way_913350416",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350416",
+  "area_m2": 198.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350419",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350419",
+  "area_m2": 59.6
+ },
+ {
+  "id": "friendly_residential__miss_way_913350420",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350420",
+  "area_m2": 95.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350422",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350422",
+  "area_m2": 63.4
+ },
+ {
+  "id": "friendly_residential__miss_way_913350423",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350423",
+  "area_m2": 49.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350424",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350424",
+  "area_m2": 100.0
+ },
+ {
+  "id": "friendly_residential__miss_way_913350425",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350425",
+  "area_m2": 28.5
+ },
+ {
+  "id": "friendly_residential__miss_way_913350442",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350442",
+  "area_m2": 145.2
+ },
+ {
+  "id": "friendly_residential__miss_way_913350444",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350444",
+  "area_m2": 44.4
+ },
+ {
+  "id": "friendly_residential__miss_way_913350447",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350447",
+  "area_m2": 173.9
+ },
+ {
+  "id": "friendly_residential__miss_way_913350448",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350448",
+  "area_m2": 129.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913350451",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350451",
+  "area_m2": 50.0
+ },
+ {
+  "id": "friendly_residential__miss_way_913350473",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350473",
+  "area_m2": 131.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350474",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350474",
+  "area_m2": 230.5
+ },
+ {
+  "id": "friendly_residential__miss_way_913350475",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350475",
+  "area_m2": 41.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913350482",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350482",
+  "area_m2": 122.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913350498",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350498",
+  "area_m2": 44.3
+ },
+ {
+  "id": "friendly_residential__miss_way_913350501",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913350501",
+  "area_m2": 60.2
+ },
+ {
+  "id": "friendly_residential__miss_way_913686047",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686047",
+  "area_m2": 44.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913686050",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686050",
+  "area_m2": 45.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913686051",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686051",
+  "area_m2": 123.9
+ },
+ {
+  "id": "friendly_residential__miss_way_913686055",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686055",
+  "area_m2": 62.2
+ },
+ {
+  "id": "friendly_residential__miss_way_913686063",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686063",
+  "area_m2": 31.7
+ },
+ {
+  "id": "friendly_residential__miss_way_913686071",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686071",
+  "area_m2": 233.8
+ },
+ {
+  "id": "friendly_residential__miss_way_913686080",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686080",
+  "area_m2": 114.4
+ },
+ {
+  "id": "friendly_residential__miss_way_913686081",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686081",
+  "area_m2": 79.7
+ },
+ {
+  "id": "friendly_residential__miss_way_913686082",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686082",
+  "area_m2": 155.0
+ },
+ {
+  "id": "friendly_residential__miss_way_913686083",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686083",
+  "area_m2": 170.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913686084",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686084",
+  "area_m2": 183.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913686114",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686114",
+  "area_m2": 119.4
+ },
+ {
+  "id": "friendly_residential__miss_way_913686115",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686115",
+  "area_m2": 182.1
+ },
+ {
+  "id": "friendly_residential__miss_way_913686117",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686117",
+  "area_m2": 262.0
+ },
+ {
+  "id": "friendly_residential__miss_way_913686118",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686118",
+  "area_m2": 242.9
+ },
+ {
+  "id": "friendly_residential__miss_way_913686119",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686119",
+  "area_m2": 157.5
+ },
+ {
+  "id": "friendly_residential__miss_way_913686120",
+  "tile": "friendly_residential",
+  "kind": "miss",
+  "ref": "way/913686120",
+  "area_m2": 130.4
+ },
+ {
+  "id": "west_11th_commercial__fp_2",
+  "tile": "west_11th_commercial",
+  "kind": "fp",
+  "ref": "prediction 2",
+  "area_m2": 1217.7
+ },
+ {
+  "id": "west_11th_commercial__fp_8",
+  "tile": "west_11th_commercial",
+  "kind": "fp",
+  "ref": "prediction 8",
+  "area_m2": 565.0
+ },
+ {
+  "id": "west_11th_commercial__miss_way_123493968",
+  "tile": "west_11th_commercial",
+  "kind": "miss",
+  "ref": "way/123493968",
+  "area_m2": 17.3
+ },
+ {
+  "id": "west_11th_commercial__miss_way_668211397",
+  "tile": "west_11th_commercial",
+  "kind": "miss",
+  "ref": "way/668211397",
+  "area_m2": 396.3
+ },
+ {
+  "id": "west_11th_commercial__miss_way_1167876438",
+  "tile": "west_11th_commercial",
+  "kind": "miss",
+  "ref": "way/1167876438",
+  "area_m2": 429.8
+ },
+ {
+  "id": "west_11th_commercial__miss_way_1213165693",
+  "tile": "west_11th_commercial",
+  "kind": "miss",
+  "ref": "way/1213165693",
+  "area_m2": 84.9
+ }
+]

@@ -1,0 +1,4 @@
+tile,reference_buildings,auto_precision,auto_recall,strict_precision,strict_recall,relaxed_precision,relaxed_recall,osm_errors_removed,structures_added,merged_misses,merged_fps,poor_outline,clear_misses,hard_to_see,true_non_buildings
+west_university_apartments,69,0.758,0.357,0.788,0.377,0.97,0.87,2,1,34,6,2,8,0,0
+friendly_residential,174,0.76,0.718,0.844,0.747,0.87,0.822,2,13,13,4,32,6,11,2
+west_11th_commercial,6,0.714,0.556,0.714,0.833,0.714,0.833,3,0,0,0,3,0,0,0

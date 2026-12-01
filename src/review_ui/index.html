@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building detection review</title>
+<style>
+  :root { --bg:#16181d; --panel:#20232a; --text:#e8e8e8; --muted:#9aa0a6;
+          --fp:#e67e22; --miss:#3498db; --ok:#2ecc71; --line:#30343c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.45 -apple-system, system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px;
+           border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .progress { flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .progress div { height:100%; background:var(--ok); transition:width .2s; }
+  .count { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--line);
+           border-radius:6px; padding:4px 8px; font:inherit; }
+  main { display:grid; grid-template-columns:auto 340px; gap:24px; padding:20px;
+         max-width:1400px; margin:0 auto; }
+  .images { display:flex; gap:12px; flex-wrap:wrap; }
+  figure { margin:0; }
+  figure img { width:min(480px, 40vw); aspect-ratio:1; display:block; border-radius:6px;
+               background:#000; }
+  figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+  .side { display:flex; flex-direction:column; gap:14px; }
+  .tag { display:inline-block; padding:3px 10px; border-radius:999px; font-weight:600;
+         font-size:13px; }
+  .tag.fp { background:color-mix(in srgb, var(--fp) 25%, transparent); color:var(--fp); }
+  .tag.miss { background:color-mix(in srgb, var(--miss) 25%, transparent); color:var(--miss); }
+  .meta { color:var(--muted); font-size:13px; }
+  .question { font-weight:600; }
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opts button { text-align:left; background:var(--panel); color:var(--text);
+                 border:1px solid var(--line); border-radius:8px; padding:9px 12px;
+                 font:inherit; cursor:pointer; display:flex; gap:10px; }
+  .opts button:hover { border-color:var(--muted); }
+  .opts button.chosen { border-color:var(--ok); background:color-mix(in srgb, var(--ok) 15%, var(--panel)); }
+  kbd { font:12px ui-monospace, monospace; color:var(--muted); border:1px solid var(--line);
+        border-radius:4px; padding:0 5px; min-width:20px; text-align:center; }
+  textarea { width:100%; min-height:60px; background:var(--panel); color:var(--text);
+             border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; resize:vertical; }
+  .nav { display:flex; gap:8px; }
+  .nav button { flex:1; background:var(--panel); color:var(--text); border:1px solid var(--line);
+                border-radius:8px; padding:8px; font:inherit; cursor:pointer; }
+  .legend { font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; }
+  .legend span { display:inline-block; width:18px; height:3px; vertical-align:middle; margin-right:6px; }
+  .saved { color:var(--ok); font-size:13px; min-height:18px; }
+  .done { padding:60px; text-align:center; grid-column:1/-1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Building detection review</h1>
+  <select id="filter" title="Which items to show">
+    <option value="all">All items</option>
+    <option value="unlabelled">Unlabelled only</option>
+    <option value="fp">False positives</option>
+    <option value="miss">Misses</option>
+  </select>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="count" id="count"></div>
+</header>
+<main id="main"></main>
+
+<script>
+const OPTIONS = {
+  fp: {
+    question: "The model drew this outline (orange), but it matches no OSM building. What is it?",
+    labels: [
+      ["missing_from_osm", "Real building missing from OSM"],
+      ["outbuilding", "Shed, garage, or small outbuilding not in OSM"],
+      ["merged_buildings", "Covers several OSM buildings as one"],
+      ["poor_outline", "Building is in OSM, but the outline is too far off"],
+      ["not_building", "Not a building (true false positive)"],
+    ],
+  },
+  miss: {
+    question: "OSM has this building (blue), but the model didn't match it. Why?",
+    labels: [
+      ["model_missed", "Clearly visible building, model missed it"],
+      ["merged_with_neighbors", "Model found it, but merged it with neighbours"],
+      ["poor_outline", "Model found it, but the outline is too far off"],
+      ["hard_to_see", "Hidden or hard to see (trees, shadow)"],
+      ["osm_error", "OSM error: no building there now"],
+    ],
+  },
+};
+const UNSURE = ["unsure", "Unsure / skip for now"];
+
+let items = [], view = [], pos = 0;
+
+async function load() {
+  items = await (await fetch("/items")).json();
+  applyFilter(true);
+}
+
+function applyFilter(jumpToFirstUnlabelled) {
+  const f = document.getElementById("filter").value;
+  view = items.filter(i =>
+    f === "all" ? true : f === "unlabelled" ? !i.label : i.kind === f);
+  if (jumpToFirstUnlabelled) {
+    const first = view.findIndex(i => !i.label);
+    pos = first === -1 ? 0 : first;
+  } else pos = Math.min(pos, Math.max(view.length - 1, 0));
+  render();
+}
+
+function render() {
+  const done = items.filter(i => i.label).length;
+  document.getElementById("bar").style.width = (100 * done / items.length) + "%";
+  document.getElementById("count").textContent = `${done} / ${items.length} labelled`;
+  const main = document.getElementById("main");
+  const item = view[pos];
+  if (!item) {
+    main.innerHTML = `<div class="done"><h2>Nothing left in this view 🎉</h2>
+      <p class="meta">Labels are saved in results/review/labels.csv.</p></div>`;
+    return;
+  }
+  const opt = OPTIONS[item.kind];
+  const all = [...opt.labels, UNSURE];
+  main.innerHTML = `
+    <div class="images">
+      <figure><img src="/images/${item.id}_overlay.jpg" alt="With outlines">
+        <figcaption>With outlines</figcaption></figure>
+      <figure><img src="/images/${item.id}_plain.jpg" alt="Imagery only">
+        <figcaption>Imagery only</figcaption></figure>
+    </div>
+    <div class="side">
+      <div><span class="tag ${item.kind}">${item.kind === "fp" ? "False positive" : "Missed building"}</span></div>
+      <div class="meta">${item.tile.replaceAll("_", " ")} · ${item.ref} · ${item.area_m2} m² ·
+        item ${pos + 1} of ${view.length}</div>
+      <div class="question">${opt.question}</div>
+      <div class="opts">
+        ${all.map(([key, text], n) => `
+          <button data-key="${key}" class="${item.label === key ? "chosen" : ""}">
+            <kbd>${n < 5 ? n + 1 : 0}</kbd><span>${text}</span></button>`).join("")}
+      </div>
+      <textarea id="note" placeholder="Optional note (press N to type, Esc to leave)">${item.note || ""}</textarea>
+      <div class="saved" id="saved"></div>
+      <div class="nav">
+        <button id="prev">← Back</button>
+        <button id="next">Next →</button>
+      </div>
+      <div class="legend">
+        <div><span style="background:${item.kind === "fp" ? "var(--fp)" : "var(--miss)"}"></span>Item being reviewed</div>
+        <div><span style="background:#fff"></span>Other OSM buildings</div>
+        <div><span style="background:var(--ok)"></span>Other model outlines</div>
+        <div style="margin-top:6px">Keys: 1–5 label · 0 unsure · ← → move · N note</div>
+      </div>
+    </div>`;
+  main.querySelectorAll(".opts button").forEach(b =>
+    b.onclick = () => choose(b.dataset.key));
+  document.getElementById("prev").onclick = () => move(-1);
+  document.getElementById("next").onclick = () => move(1);
+  document.getElementById("note").onchange = e => save(item, item.label, e.target.value, false);
+}
+
+async function save(item, label, note, advance) {
+  item.label = label; item.note = note;
+  const res = await fetch("/label", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: item.id, label, note }) });
+  if (!res.ok) { document.getElementById("saved").textContent = "Save failed: is the server still running?"; return; }
+  if (advance) { move(1); } else { render(); document.getElementById("saved").textContent = "Saved"; }
+}
+
+function choose(key) {
+  const item = view[pos];
+  const note = document.getElementById("note").value;
+  save(item, key, note, true);
+}
+
+function move(d) {
+  pos = Math.max(0, Math.min(view.length - 1, pos + d));
+  render();
+}
+
+document.getElementById("filter").onchange = () => applyFilter(true);
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") {
+    if (e.key === "Escape") e.target.blur();
+    return;
+  }
+  const item = view[pos];
+  if (!item) return;
+  const keys = [...OPTIONS[item.kind].labels.map(l => l[0])];
+  if (e.key >= "1" && e.key <= "5") choose(keys[+e.key - 1]);
+  else if (e.key === "0") choose(UNSURE[0]);
+  else if (e.key === "ArrowRight") move(1);
+  else if (e.key === "ArrowLeft") move(-1);
+  else if (e.key.toLowerCase() === "n") { e.preventDefault(); document.getElementById("note").focus(); }
+});
+
+load();
+</script>
+</body>
+</html>

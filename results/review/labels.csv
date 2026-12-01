@@ -1,0 +1,143 @@
+id,tile,kind,ref,label,note,reviewed_at
+west_university_apartments__fp_0,west_university_apartments,fp,prediction 0,merged_buildings,,2026-12-01T04:16:15+00:00
+west_university_apartments__fp_2,west_university_apartments,fp,prediction 2,merged_buildings,,2026-12-01T04:16:34+00:00
+west_university_apartments__fp_6,west_university_apartments,fp,prediction 6,missing_from_osm,,2026-12-01T04:16:40+00:00
+west_university_apartments__fp_10,west_university_apartments,fp,prediction 10,merged_buildings,,2026-12-01T04:16:50+00:00
+west_university_apartments__fp_11,west_university_apartments,fp,prediction 11,merged_buildings,,2026-12-01T04:16:52+00:00
+west_university_apartments__fp_14,west_university_apartments,fp,prediction 14,merged_buildings,,2026-12-01T04:16:58+00:00
+west_university_apartments__miss_way_155170364,west_university_apartments,miss,way/155170364,poor_outline,,2026-12-01T04:18:57+00:00
+west_university_apartments__miss_way_262898941,west_university_apartments,miss,way/262898941,merged_with_neighbors,,2026-12-01T04:21:00+00:00
+west_university_apartments__miss_way_385083705,west_university_apartments,miss,way/385083705,osm_error,,2026-12-01T04:33:51+00:00
+west_university_apartments__miss_way_385084509,west_university_apartments,miss,way/385084509,merged_with_neighbors,,2026-12-01T04:22:39+00:00
+west_university_apartments__miss_way_387214648,west_university_apartments,miss,way/387214648,model_missed,,2026-12-01T04:23:38+00:00
+west_university_apartments__miss_way_387214649,west_university_apartments,miss,way/387214649,model_missed,,2026-12-01T04:23:40+00:00
+west_university_apartments__miss_way_387214650,west_university_apartments,miss,way/387214650,model_missed,,2026-12-01T04:23:41+00:00
+west_university_apartments__miss_way_387214651,west_university_apartments,miss,way/387214651,model_missed,,2026-12-01T04:23:42+00:00
+west_university_apartments__miss_way_387214652,west_university_apartments,miss,way/387214652,model_missed,,2026-12-01T04:23:42+00:00
+west_university_apartments__miss_way_387214654,west_university_apartments,miss,way/387214654,merged_with_neighbors,,2026-12-01T04:23:46+00:00
+west_university_apartments__miss_way_680218392,west_university_apartments,miss,way/680218392,merged_with_neighbors,,2026-12-01T04:23:50+00:00
+west_university_apartments__miss_way_705039406,west_university_apartments,miss,way/705039406,model_missed,,2026-12-01T04:23:54+00:00
+west_university_apartments__miss_way_705039415,west_university_apartments,miss,way/705039415,merged_with_neighbors,,2026-12-01T04:23:57+00:00
+west_university_apartments__miss_way_705039417,west_university_apartments,miss,way/705039417,model_missed,,2026-12-01T04:24:05+00:00
+west_university_apartments__miss_way_705039418,west_university_apartments,miss,way/705039418,model_missed,,2026-12-01T04:24:07+00:00
+friendly_residential__fp_16,friendly_residential,fp,prediction 16,poor_outline,,2026-12-01T04:25:04+00:00
+friendly_residential__fp_19,friendly_residential,fp,prediction 19,poor_outline,,2026-12-01T04:25:05+00:00
+friendly_residential__fp_24,friendly_residential,fp,prediction 24,poor_outline,,2026-12-01T04:25:06+00:00
+friendly_residential__fp_29,friendly_residential,fp,prediction 29,missing_from_osm,,2026-12-01T04:25:16+00:00
+friendly_residential__fp_31,friendly_residential,fp,prediction 31,poor_outline,,2026-12-01T04:25:25+00:00
+friendly_residential__fp_34,friendly_residential,fp,prediction 34,missing_from_osm,,2026-12-01T04:25:31+00:00
+friendly_residential__fp_35,friendly_residential,fp,prediction 35,poor_outline,,2026-12-01T04:25:36+00:00
+friendly_residential__fp_57,friendly_residential,fp,prediction 57,missing_from_osm,,2026-12-01T04:25:45+00:00
+friendly_residential__fp_58,friendly_residential,fp,prediction 58,missing_from_osm,,2026-12-01T04:25:46+00:00
+friendly_residential__fp_59,friendly_residential,fp,prediction 59,missing_from_osm,,2026-12-01T04:25:49+00:00
+friendly_residential__fp_69,friendly_residential,fp,prediction 69,merged_buildings,,2026-12-01T04:25:53+00:00
+friendly_residential__fp_71,friendly_residential,fp,prediction 71,poor_outline,,2026-12-01T04:25:56+00:00
+friendly_residential__fp_72,friendly_residential,fp,prediction 72,merged_buildings,,2026-12-01T04:26:00+00:00
+friendly_residential__fp_75,friendly_residential,fp,prediction 75,missing_from_osm,,2026-12-01T04:26:06+00:00
+friendly_residential__fp_77,friendly_residential,fp,prediction 77,poor_outline,,2026-12-01T04:26:09+00:00
+friendly_residential__fp_79,friendly_residential,fp,prediction 79,poor_outline,,2026-12-01T04:26:10+00:00
+friendly_residential__fp_91,friendly_residential,fp,prediction 91,outbuilding,,2026-12-01T04:26:13+00:00
+friendly_residential__fp_94,friendly_residential,fp,prediction 94,not_building,,2026-12-01T04:26:49+00:00
+friendly_residential__fp_98,friendly_residential,fp,prediction 98,poor_outline,,2026-12-01T04:26:59+00:00
+friendly_residential__fp_106,friendly_residential,fp,prediction 106,poor_outline,,2026-12-01T04:27:06+00:00
+friendly_residential__fp_107,friendly_residential,fp,prediction 107,poor_outline,,2026-12-01T04:27:09+00:00
+friendly_residential__fp_109,friendly_residential,fp,prediction 109,poor_outline,,2026-12-01T04:27:10+00:00
+friendly_residential__fp_110,friendly_residential,fp,prediction 110,outbuilding,,2026-12-01T04:27:15+00:00
+friendly_residential__fp_111,friendly_residential,fp,prediction 111,outbuilding,,2026-12-01T04:27:20+00:00
+friendly_residential__fp_130,friendly_residential,fp,prediction 130,not_building,,2026-12-01T04:27:25+00:00
+friendly_residential__fp_133,friendly_residential,fp,prediction 133,merged_buildings,,2026-12-01T04:27:28+00:00
+friendly_residential__fp_134,friendly_residential,fp,prediction 134,missing_from_osm,,2026-12-01T04:27:31+00:00
+friendly_residential__fp_139,friendly_residential,fp,prediction 139,poor_outline,,2026-12-01T04:27:33+00:00
+friendly_residential__fp_146,friendly_residential,fp,prediction 146,merged_buildings,,2026-12-01T04:27:37+00:00
+friendly_residential__fp_148,friendly_residential,fp,prediction 148,poor_outline,,2026-12-01T04:27:49+00:00
+friendly_residential__fp_149,friendly_residential,fp,prediction 149,poor_outline,,2026-12-01T04:27:50+00:00
+friendly_residential__fp_164,friendly_residential,fp,prediction 164,poor_outline,,2026-12-01T04:27:51+00:00
+friendly_residential__fp_165,friendly_residential,fp,prediction 165,poor_outline,,2026-12-01T04:27:55+00:00
+friendly_residential__fp_166,friendly_residential,fp,prediction 166,missing_from_osm,,2026-12-01T04:28:00+00:00
+friendly_residential__fp_168,friendly_residential,fp,prediction 168,poor_outline,,2026-12-01T04:28:03+00:00
+friendly_residential__fp_169,friendly_residential,fp,prediction 169,missing_from_osm,,2026-12-01T04:28:06+00:00
+friendly_residential__fp_170,friendly_residential,fp,prediction 170,missing_from_osm,,2026-12-01T04:28:10+00:00
+friendly_residential__miss_way_122083628,friendly_residential,miss,way/122083628,osm_error,,2026-12-01T04:28:16+00:00
+friendly_residential__miss_way_122083629,friendly_residential,miss,way/122083629,hard_to_see,,2026-12-01T04:28:21+00:00
+friendly_residential__miss_way_122083640,friendly_residential,miss,way/122083640,hard_to_see,,2026-12-01T04:28:23+00:00
+friendly_residential__miss_way_122083641,friendly_residential,miss,way/122083641,hard_to_see,,2026-12-01T04:28:25+00:00
+friendly_residential__miss_way_122083642,friendly_residential,miss,way/122083642,poor_outline,,2026-12-01T04:28:42+00:00
+friendly_residential__miss_way_122083644,friendly_residential,miss,way/122083644,hard_to_see,,2026-12-01T04:28:47+00:00
+friendly_residential__miss_way_122084726,friendly_residential,miss,way/122084726,model_missed,,2026-12-01T04:28:55+00:00
+friendly_residential__miss_way_913019511,friendly_residential,miss,way/913019511,poor_outline,,2026-12-01T04:29:31+00:00
+friendly_residential__miss_way_913019526,friendly_residential,miss,way/913019526,hard_to_see,,2026-12-01T04:29:38+00:00
+friendly_residential__miss_way_913350415,friendly_residential,miss,way/913350415,merged_with_neighbors,,2026-12-01T04:29:43+00:00
+friendly_residential__miss_way_913350416,friendly_residential,miss,way/913350416,merged_with_neighbors,,2026-12-01T04:29:45+00:00
+friendly_residential__miss_way_913350419,friendly_residential,miss,way/913350419,hard_to_see,,2026-12-01T04:29:48+00:00
+friendly_residential__miss_way_913350420,friendly_residential,miss,way/913350420,poor_outline,,2026-12-01T04:29:52+00:00
+friendly_residential__miss_way_913350422,friendly_residential,miss,way/913350422,hard_to_see,,2026-12-01T04:29:56+00:00
+friendly_residential__miss_way_913350423,friendly_residential,miss,way/913350423,merged_with_neighbors,,2026-12-01T04:30:00+00:00
+friendly_residential__miss_way_913350424,friendly_residential,miss,way/913350424,merged_with_neighbors,,2026-12-01T04:30:01+00:00
+friendly_residential__miss_way_913350425,friendly_residential,miss,way/913350425,model_missed,,2026-12-01T04:30:05+00:00
+friendly_residential__miss_way_913350442,friendly_residential,miss,way/913350442,model_missed,,2026-12-01T04:30:18+00:00
+friendly_residential__miss_way_913350444,friendly_residential,miss,way/913350444,hard_to_see,,2026-12-01T04:30:20+00:00
+friendly_residential__miss_way_913350447,friendly_residential,miss,way/913350447,poor_outline,,2026-12-01T04:30:24+00:00
+friendly_residential__miss_way_913350448,friendly_residential,miss,way/913350448,poor_outline,,2026-12-01T04:30:33+00:00
+friendly_residential__miss_way_913350451,friendly_residential,miss,way/913350451,merged_with_neighbors,,2026-12-01T04:30:37+00:00
+friendly_residential__miss_way_913350473,friendly_residential,miss,way/913350473,merged_with_neighbors,,2026-12-01T04:30:38+00:00
+friendly_residential__miss_way_913350474,friendly_residential,miss,way/913350474,merged_with_neighbors,,2026-12-01T04:30:39+00:00
+friendly_residential__miss_way_913350475,friendly_residential,miss,way/913350475,poor_outline,,2026-12-01T04:30:42+00:00
+friendly_residential__miss_way_913350482,friendly_residential,miss,way/913350482,model_missed,,2026-12-01T04:30:44+00:00
+friendly_residential__miss_way_913350498,friendly_residential,miss,way/913350498,poor_outline,,2026-12-01T04:30:47+00:00
+friendly_residential__miss_way_913350501,friendly_residential,miss,way/913350501,model_missed,,2026-12-01T04:30:50+00:00
+friendly_residential__miss_way_913686047,friendly_residential,miss,way/913686047,poor_outline,,2026-12-01T04:30:57+00:00
+friendly_residential__miss_way_913686050,friendly_residential,miss,way/913686050,model_missed,,2026-12-01T04:30:59+00:00
+friendly_residential__miss_way_913686051,friendly_residential,miss,way/913686051,poor_outline,,2026-12-01T04:31:01+00:00
+friendly_residential__miss_way_913686055,friendly_residential,miss,way/913686055,poor_outline,,2026-12-01T04:31:02+00:00
+friendly_residential__miss_way_913686063,friendly_residential,miss,way/913686063,merged_with_neighbors,,2026-12-01T04:31:08+00:00
+friendly_residential__miss_way_913686071,friendly_residential,miss,way/913686071,poor_outline,,2026-12-01T04:31:11+00:00
+friendly_residential__miss_way_913686080,friendly_residential,miss,way/913686080,merged_with_neighbors,,2026-12-01T04:31:15+00:00
+friendly_residential__miss_way_913686081,friendly_residential,miss,way/913686081,merged_with_neighbors,,2026-12-01T04:31:16+00:00
+friendly_residential__miss_way_913686082,friendly_residential,miss,way/913686082,merged_with_neighbors,,2026-12-01T04:31:17+00:00
+friendly_residential__miss_way_913686083,friendly_residential,miss,way/913686083,merged_with_neighbors,,2026-12-01T04:31:18+00:00
+friendly_residential__miss_way_913686084,friendly_residential,miss,way/913686084,merged_with_neighbors,,2026-12-01T04:31:19+00:00
+friendly_residential__miss_way_913686114,friendly_residential,miss,way/913686114,hard_to_see,,2026-12-01T04:31:22+00:00
+friendly_residential__miss_way_913686115,friendly_residential,miss,way/913686115,hard_to_see,,2026-12-01T04:31:25+00:00
+friendly_residential__miss_way_913686117,friendly_residential,miss,way/913686117,hard_to_see,,2026-12-01T04:31:29+00:00
+friendly_residential__miss_way_913686118,friendly_residential,miss,way/913686118,poor_outline,,2026-12-01T04:31:40+00:00
+friendly_residential__miss_way_913686119,friendly_residential,miss,way/913686119,poor_outline,,2026-12-01T04:31:43+00:00
+friendly_residential__miss_way_913686120,friendly_residential,miss,way/913686120,poor_outline,,2026-12-01T04:31:44+00:00
+west_11th_commercial__fp_8,west_11th_commercial,fp,prediction 8,poor_outline,,2026-12-01T04:32:09+00:00
+west_11th_commercial__miss_way_123493968,west_11th_commercial,miss,way/123493968,osm_error,,2026-12-01T04:32:14+00:00
+west_11th_commercial__miss_way_668211397,west_11th_commercial,miss,way/668211397,poor_outline,,2026-12-01T04:32:18+00:00
+west_11th_commercial__miss_way_1167876438,west_11th_commercial,miss,way/1167876438,osm_error,,2026-12-01T04:32:23+00:00
+west_11th_commercial__miss_way_1213165693,west_11th_commercial,miss,way/1213165693,osm_error,,2026-12-01T04:32:24+00:00
+west_university_apartments__fp_24,west_university_apartments,fp,prediction 24,poor_outline,OSM outline is correct. Looks like the difference in height for the OSM part of the structure in top right caused it to be missed by the ai model.,2026-12-01T04:32:53+00:00
+west_university_apartments__fp_35,west_university_apartments,fp,prediction 35,merged_buildings,Combines two OSM structures. Also includes another model outline. Two structure from OSM are correct.,2026-12-01T04:32:57+00:00
+west_university_apartments__miss_way_162003447,west_university_apartments,miss,way/162003447,merged_with_neighbors,Looks like Model combine it with the overall structure whereas the structure was broken into multiple structures in OSM,2026-12-01T04:33:06+00:00
+west_university_apartments__miss_way_162003450,west_university_apartments,miss,way/162003450,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:09+00:00
+west_university_apartments__miss_way_245580864,west_university_apartments,miss,way/245580864,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:10+00:00
+west_university_apartments__miss_way_245586427,west_university_apartments,miss,way/245586427,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:10+00:00
+west_university_apartments__miss_way_262898940,west_university_apartments,miss,way/262898940,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:11+00:00
+west_university_apartments__miss_way_277456559,west_university_apartments,miss,way/277456559,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:16+00:00
+west_university_apartments__miss_way_277456563,west_university_apartments,miss,way/277456563,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:16+00:00
+west_university_apartments__miss_way_277456564,west_university_apartments,miss,way/277456564,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:17+00:00
+west_university_apartments__miss_way_277456565,west_university_apartments,miss,way/277456565,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:18+00:00
+west_university_apartments__miss_way_277456566,west_university_apartments,miss,way/277456566,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:19+00:00
+west_university_apartments__miss_way_277456567,west_university_apartments,miss,way/277456567,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:28+00:00
+west_university_apartments__miss_way_277456568,west_university_apartments,miss,way/277456568,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:29+00:00
+west_university_apartments__miss_way_277456569,west_university_apartments,miss,way/277456569,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:29+00:00
+west_university_apartments__miss_way_313323473,west_university_apartments,miss,way/313323473,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:30+00:00
+west_university_apartments__miss_way_313323474,west_university_apartments,miss,way/313323474,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:35+00:00
+west_university_apartments__miss_way_313449520,west_university_apartments,miss,way/313449520,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:36+00:00
+west_university_apartments__miss_way_331314500,west_university_apartments,miss,way/331314500,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:41+00:00
+west_university_apartments__miss_way_375338242,west_university_apartments,miss,way/375338242,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:42+00:00
+west_university_apartments__miss_way_375338243,west_university_apartments,miss,way/375338243,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:43+00:00
+west_university_apartments__miss_way_375338244,west_university_apartments,miss,way/375338244,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:43+00:00
+west_university_apartments__miss_way_384961362,west_university_apartments,miss,way/384961362,osm_error,This is a bus stop cover so it's not a real structure.,2026-12-01T04:33:49+00:00
+west_university_apartments__miss_way_385227140,west_university_apartments,miss,way/385227140,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:55+00:00
+west_university_apartments__miss_way_385227141,west_university_apartments,miss,way/385227141,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:56+00:00
+west_university_apartments__miss_way_385227144,west_university_apartments,miss,way/385227144,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:57+00:00
+west_university_apartments__miss_way_385228083,west_university_apartments,miss,way/385228083,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:58+00:00
+west_university_apartments__miss_way_385230046,west_university_apartments,miss,way/385230046,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:33:59+00:00
+west_university_apartments__miss_way_387101322,west_university_apartments,miss,way/387101322,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:34:01+00:00
+west_university_apartments__miss_way_387101324,west_university_apartments,miss,way/387101324,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:34:02+00:00
+west_university_apartments__miss_way_1143808190,west_university_apartments,miss,way/1143808190,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:34:21+00:00
+west_university_apartments__miss_way_1154878010,west_university_apartments,miss,way/1154878010,merged_with_neighbors,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:34:21+00:00
+west_11th_commercial__fp_2,west_11th_commercial,fp,prediction 2,poor_outline,Similar issue where larger structures in OSM seem to be broken up into multiple different structures instead of one large one which is confusing the model comparison.,2026-12-01T04:35:14+00:00
+friendly_residential__miss_way_865835363,friendly_residential,miss,way/865835363,osm_error,"Covering with no walls. Model missed it but it's not a real ""building""",2026-12-01T04:35:38+00:00
