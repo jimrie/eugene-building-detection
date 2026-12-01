@@ -4,9 +4,11 @@ Can an off-the-shelf building segmentation model find buildings in local aerial 
 
 Not yet, though the model is closer than the raw scores suggest. On the apartment tile, most of what the scores counted as misses were buildings the model found and outlined differently from OSM. The gaps that remain are outline accuracy and houses under tree cover, which is what a retraining round should target.
 
+I then retrained with 20 hand-corrected crops of Eugene imagery added (v2). Recall went up on all three test tiles, and precision rose or stayed about the same. It still falls short of the brief's targets, and outline accuracy barely changed.
+
 ![Residential tile: model outlines vs OpenStreetMap](results/overlay_eugene_friendly_residential.png)
 
-## Results
+## Results (v1)
 
 Three 400 m × 400 m tiles from the Oregon Statewide Imagery Program 2024 (about 0.3 m per pixel). A model outline counts as a match when it overlaps an OSM building at IoU ≥ 0.5, one-to-one.
 
@@ -54,10 +56,32 @@ With the stitching fixed and 512 px crops (close to the model's training scale),
 
 This repo's pipeline is my rebuild of that process as code I control: overlapping crops, an explicit seam merge, and a stricter scoring rule (IoU ≥ 0.5, one-to-one, buildings fully inside the tile). That's why its numbers differ from the agent's.
 
+## v2: retrained with local imagery
+
+I fetched 30 random 512 px crops of the same 2024 imagery, each at least 500 m from the test tiles. The 20 that contain buildings were pre-labelled automatically: OSM outlines merged into one outline per connected block, plus v1 model outlines where OSM had nothing. I corrected them by hand in Roboflow, added them to the 500 Inria images, and trained the same model type (RF-DETR Seg Small). Scripts: `src/prelabel.py`, `src/roboflow_upload.py`.
+
+Same three test tiles, same scoring. "Connected blocks" scores against OSM with touching buildings merged, the definition the v2 labels use.
+
+| Tile | v1 vs OSM | v2 vs OSM | v1 vs connected blocks | v2 vs connected blocks |
+|---|---|---|---|---|
+| Friendly residential (163) | 76% / 72% | 75% / 78% | 76% / 72% | 75% / 78% |
+| West University apartments (70 OSM, 47 blocks) | 76% / 36% | 89% / 46% | 82% / 57% | 94% / 70% |
+| West 11th commercial (9) | 71% / 56% | 75% / 67% | 71% / 56% | 75% / 67% |
+
+*P / R. No residential buildings touch, so both definitions give the same numbers there. Files: [`results/v2/`](results/v2/), [`results/metrics_blocks.csv`](results/metrics_blocks.csv).*
+
+- Residential: 128 of 163 buildings found, up from 117. Precision was about the same (76% before, 75% now).
+- Apartments: precision rose from 76% to 89%. Under the connected-block definition, recall went from 57% to 70%, clearing the brief's 60% floor for every tile type.
+- Outline accuracy didn't move: mean IoU of matched residential buildings went from 0.65 to 0.66. That's the main thing keeping residential precision under 80%.
+
+These are automatic scores. My hand review covered v1's outlines, so v2 hasn't had one yet. The commercial tile has only 9 buildings, so one building there moves recall by 11 points.
+
+![v2 on the apartment tile, scored against connected blocks](results/v2/overlay_blocks_eugene_west_university_apartments.png)
+
 ## Recommendation
 
 1. Agree on the building definition with the customer first. If one footprint per connected structure is acceptable, the apartment tile goes from 38% to 87% recall without touching the model.
-2. Retrain on local imagery, aimed at outline accuracy and tree-covered houses (62 of the remaining errors). Training data must come from outside the three test tiles so the comparison stays fair.
+2. Keep adding local training data, aimed at outline accuracy and tree-covered houses (62 of v1's remaining errors). Twenty local crops raised recall on every tile but didn't improve outlines, so the next batch should include more crops with trees and irregular roofs. Training data must stay outside the three test tiles so the comparison stays fair.
 3. Treat OSM as a reference, not ground truth. It had 21 errors or gaps across three small tiles. A pilot needs a reviewed reference set.
 
 ## Pipeline
@@ -70,6 +94,8 @@ src/evaluate.py        match to OSM at IoU >= 0.5, write metrics and overlay ima
 src/export_review.py   cut a close-up for every false positive and miss
 src/review_server.py   local review UI (Python standard library), saves labels to CSV
 src/adjudicate.py      recompute metrics from the review labels
+src/prelabel.py        pre-label training crops from OSM (connected blocks) plus model suggestions
+src/roboflow_upload.py upload pre-labelled crops and their annotations to a Roboflow project
 ```
 
 ### Run it
@@ -86,11 +112,24 @@ cp .env.example .env            # add your Roboflow API key and model ID
 .venv/bin/python src/adjudicate.py
 ```
 
+To score a second model without overwriting the first, set `RUN` (outputs go to `results/<RUN>/`). `BLOCKS=1` scores against connected blocks:
+
+```bash
+.venv/bin/python src/fetch_imagery.py train --n 30
+.venv/bin/python src/fetch_osm.py --georef data/train/train_georeference.json --out data/train/osm
+.venv/bin/python src/prelabel.py
+.venv/bin/python src/roboflow_upload.py --project <project-slug>
+# after training in Roboflow:
+RUN=v2 ROBOFLOW_MODEL_ID=<new-model-id> .venv/bin/python src/infer.py
+RUN=v2 .venv/bin/python src/evaluate.py
+RUN=v2 BLOCKS=1 .venv/bin/python src/evaluate.py
+```
+
 `infer.py` caches every API response, so re-runs are free once the first pass is done.
 
 ## Details
 
-- **Model:** RF-DETR Seg (Small), trained with the Roboflow Agent on 500 images from the [Inria Aerial Image Labeling dataset](https://project.inria.fr/aerialimagelabeling/)
+- **Model:** RF-DETR Seg (Small). v1 trained with the Roboflow Agent on 500 images from the [Inria Aerial Image Labeling dataset](https://project.inria.fr/aerialimagelabeling/); v2 on those plus 20 corrected Eugene crops
 - **Imagery:** Oregon Statewide Imagery Program (OSIP) 2024, via the [Oregon Explorer image service](https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024)
 - **Reference:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL
 - **Edge rule:** only OSM buildings fully inside a tile are scored; model outlines touching the tile edge that don't match are ignored, not counted as false positives
@@ -99,5 +138,3 @@ cp .env.example .env            # add your Roboflow API key and model ID
 ## About
 
 Built by Josie Imrie. I'm a technical project manager and former senior QA engineer with a geospatial background, including reviewing ML-generated building outlines at Enview. I wrote the brief, made the evaluation decisions, and reviewed every result myself. I directed Claude Code to write the pipeline code and the review tool.
-
-Next up is a v2 model retrained on local Eugene imagery, measured on these same three test tiles.

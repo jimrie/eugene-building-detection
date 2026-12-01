@@ -1,0 +1,4 @@
+tile,osm_buildings,predicted,true_pos,false_pos,missed,ignored_edge,precision,recall,f1,mean_iou_matched
+eugene_west_university_apartments,47,43,27,6,20,10,0.818,0.574,0.675,0.769
+eugene_friendly_residential,163,171,117,37,46,17,0.76,0.718,0.738,0.649
+eugene_west_11th_commercial,9,10,5,2,4,3,0.714,0.556,0.625,0.784

@@ -8,24 +8,33 @@ Edge rule (tiles cut buildings off at their borders):
     building is ignored, not called a false positive.
 
 Writes results/metrics.csv and results/overlay_<tile>.png.
+
+BLOCKS=1 scores against OSM merged into connected blocks (touching or
+shared-wall sections become one building, the convention the v2 training
+labels use) and writes metrics_blocks.csv / overlay_blocks_<tile>.png instead.
 """
 
 import csv
 import json
+import os
 from pathlib import Path
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
 from PIL import Image
 from shapely.geometry import box
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 TILES_DIR = ROOT / "data" / "tiles"
 OSM_DIR = ROOT / "data" / "osm"
-PRED_DIR = ROOT / "results" / "predictions"
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "results" / os.getenv("RUN", "")  # RUN=v2 reads and writes results/v2/
+PRED_DIR = RESULTS / "predictions"
 IOU_THRESHOLD = 0.5
 EDGE_TOLERANCE_M = 1.0  # outlines within 1 m of the border count as touching it
+BLOCKS = os.getenv("BLOCKS") == "1"
+WALL_GAP_M = 0.5        # same as prelabel.py: OSM outlines closer than this are one block
+SUFFIX = "_blocks" if BLOCKS else ""
 
 COLORS = {"match": "#2ecc71", "miss": "#3498db", "fp": "#e67e22", "ignored": "#bbbbbb"}
 
@@ -51,6 +60,15 @@ def match(osm: gpd.GeoDataFrame, pred: gpd.GeoDataFrame) -> list[tuple[int, int,
     return pairs
 
 
+def to_blocks(osm: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Merge touching OSM outlines; a block is fully inside only if all its parts are."""
+    u = unary_union([g.buffer(WALL_GAP_M / 2) for g in osm.geometry]).buffer(-WALL_GAP_M / 2)
+    blocks = [g for g in (u.geoms if hasattr(u, "geoms") else [u]) if not g.is_empty]
+    cut = osm[~osm["fully_inside"]].geometry
+    inside = [not any(b.intersects(c) for c in cut) for b in blocks]
+    return gpd.GeoDataFrame({"fully_inside": inside}, geometry=blocks, crs=osm.crs)
+
+
 def classify(name: str, t: dict):
     """Load OSM and predictions for a tile and label every outline.
 
@@ -58,6 +76,8 @@ def classify(name: str, t: dict):
     prediction index to "match", "fp", or "ignored" (touches the tile edge).
     """
     osm = gpd.read_file(OSM_DIR / f"{name}.geojson")
+    if BLOCKS:
+        osm = to_blocks(osm)
     osm = osm[osm["fully_inside"]].reset_index(drop=True)
     pred = gpd.read_file(PRED_DIR / f"{name}.geojson").reset_index(drop=True)
 
@@ -115,14 +135,14 @@ def plot_overlay(name, t, osm, pred, matched_o, status_p, recall, precision) -> 
     ax.set_axis_off()
     fig.text(0.5, 0.02, "Imagery: OSIP 2024  |  Reference: © OpenStreetMap contributors, ODbL",
              ha="center", fontsize=8)
-    fig.savefig(RESULTS / f"overlay_{name}.png", bbox_inches="tight")
+    fig.savefig(RESULTS / f"overlay{SUFFIX}_{name}.png", bbox_inches="tight")
     plt.close(fig)
 
 
 def main() -> None:
     georef = json.loads((TILES_DIR / "tile_georeference.json").read_text())
     rows = [evaluate_tile(n, t) for n, t in georef.items()]
-    with open(RESULTS / "metrics.csv", "w", newline="") as f:
+    with open(RESULTS / f"metrics{SUFFIX}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)

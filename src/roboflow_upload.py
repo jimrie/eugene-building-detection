@@ -3,6 +3,7 @@
   python src/roboflow_upload.py --list                 # list projects in your workspace
   python src/roboflow_upload.py --project <slug>       # upload data/train/upload/*
   python src/roboflow_upload.py --project <slug> --dry-run
+  python src/roboflow_upload.py --project <slug> --versions   # list dataset versions
 
 Each crop is uploaded with its COCO annotation file. Every 5th crop (by name)
 goes to valid, the rest to train. Crops with no buildings are skipped.
@@ -38,6 +39,7 @@ def main() -> None:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--project")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--versions", action="store_true", help="list dataset versions and trained models")
     a = ap.parse_args()
 
     load_dotenv(ROOT / ".env")
@@ -55,6 +57,15 @@ def main() -> None:
         return
     if not a.project:
         sys.exit("Pass --project <slug> (see --list).")
+    if a.versions:
+        r = requests.get(f"{API}/{workspace}/{a.project}", params={"api_key": key}, timeout=60)
+        r.raise_for_status()
+        for v in r.json().get("versions", []):
+            print(f"{v.get('id')}  images={v.get('images')}  splits={v.get('splits')}")
+            for k, val in v.items():
+                if "model" in k.lower() or "train" in k.lower():
+                    print(f"    {k}: {json.dumps(val)[:600]}")
+        return
 
     done = set(json.loads(LEDGER.read_text())) if LEDGER.exists() else set()
     labelled = [f.stem for f in sorted(UPLOAD.glob("*.json"))

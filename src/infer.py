@@ -30,7 +30,8 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parents[1]
 TILES_DIR = ROOT / "data" / "tiles"
 CACHE_DIR = ROOT / "results" / "cache"
-OUT_DIR = ROOT / "results" / "predictions"
+RUN_DIR = ROOT / "results" / os.getenv("RUN", "")  # RUN=v2 keeps a second model's output separate
+OUT_DIR = RUN_DIR / "predictions"
 API_URL = "https://serverless.roboflow.com/{model_id}"
 
 CROP = 512            # close to the scale the model was trained at
