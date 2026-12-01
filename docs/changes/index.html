@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What got built in Eugene, 2018 to 2024</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --ink: #1d1f1e; --muted: #5d625f; --line: #dcdad3; --card: #ffffff;
+    --new: #19b45a; --gone: #e2384d; --rebuilt: #2f8cf0; --rejected: #9aa09c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab { border: 1px solid var(--line); background: var(--card); color: var(--ink);
+         padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px; }
+  .tab .n { color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .tab[aria-selected="true"] .n { color: #c9ccca; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  .frame { position: relative; aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 10px;
+           background: #ccc; touch-action: none; user-select: none; cursor: ew-resize; }
+  .layer { position: absolute; inset: 0; }
+  .layer img, .layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .after { clip-path: inset(0 0 0 50%); }
+  .divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
+             background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); pointer-events: none; }
+  .handle { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+            border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+            display: grid; place-items: center; pointer-events: none; font-size: 14px; color: var(--ink); }
+  .year { position: absolute; top: 10px; padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 600;
+          background: rgba(0,0,0,.6); color: #fff; pointer-events: none; }
+  .year.l { left: 10px; } .year.r { right: 10px; }
+  input[type=range] { width: 100%; margin: 10px 0 0; }
+  svg path { fill: none; stroke-width: 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  svg path { stroke-width: 2.5px; }
+  path.new { stroke: var(--new); fill: rgba(25,180,90,.18); }
+  path.gone { stroke: var(--gone); fill: rgba(226,56,77,.18); }
+  path.rebuilt { stroke: var(--rebuilt); fill: rgba(47,140,240,.18); }
+  path.rejected { stroke: var(--rejected); stroke-dasharray: 5 4; }
+  path.all { stroke: rgba(255,255,255,.75); stroke-width: 1.2px; }
+  .side { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .side h2 { font-size: 19px; margin: 0 0 4px; }
+  .side .blurb { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .stats { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .stats li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .stats b { font-size: 22px; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 2px solid; }
+  .note { font-size: 14px; border-top: 1px solid var(--line); padding-top: 12px; margin: 0 0 12px; }
+  .toggles { font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+  .toggles label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  section.how { margin-top: 36px; max-width: 700px; }
+  section.how h2 { font-size: 20px; margin: 0 0 8px; }
+  section.how p, section.how li { color: #333; }
+  footer { margin-top: 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  a { color: #1b5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>What got built in Eugene, 2018 to 2024</h1>
+  <p class="lede">A building detection model looked at the same spots in Oregon's 2018 and 2024 aerial imagery and flagged what changed. Drag the slider to compare the two years.</p>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="layout">
+    <div>
+      <div class="frame" id="frame">
+        <div class="layer before"><img id="img-before" alt=""><svg id="svg-before" preserveAspectRatio="none"></svg></div>
+        <div class="layer after" id="after"><img id="img-after" alt=""><svg id="svg-after" preserveAspectRatio="none"></svg></div>
+        <div class="divider" id="divider"></div>
+        <div class="handle" id="handle">&#8596;</div>
+        <span class="year l">2018</span><span class="year r">2024</span>
+      </div>
+      <input type="range" id="slider" min="0" max="100" value="50" aria-label="Compare 2018 and 2024">
+    </div>
+
+    <aside class="side">
+      <h2 id="title"></h2>
+      <p class="blurb" id="blurb"></p>
+      <ul class="stats" id="stats"></ul>
+      <p class="note" id="note"></p>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-changes" checked> Show changes</label>
+        <label><input type="checkbox" id="t-all"> Show every building the model found</label>
+        <label><input type="checkbox" id="t-rejected"> Show what the pixel check threw out</label>
+      </div>
+    </aside>
+  </div>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Download the same 400&nbsp;m square from the 2018 and 2024 statewide imagery, on the same pixel grid so the years line up.</li>
+      <li>Run the building model on both years. It's the v2 model from <a href="https://github.com/jimrie/eugene-building-detection">this project</a>, retrained with local Eugene imagery.</li>
+      <li>A 2024 building with nothing under it in 2018 is <span style="color:var(--new);font-weight:600">new</span>. A 2018 building with nothing on top of it in 2024 is <span style="color:var(--gone);font-weight:600">gone</span>. A 2024 building on the spot of a differently shaped 2018 one is <span style="color:var(--rebuilt);font-weight:600">rebuilt</span>.</li>
+      <li>Models miss buildings, and a miss in one year looks just like a change. So the pixels inside each flagged outline also have to have changed between the years. Turn on "Show what the pixel check threw out" to see what that filtered.</li>
+    </ol>
+    <p>Every flag here would go to a person for a quick yes or no before it counts. That's the review step from the <a href="https://github.com/jimrie/eugene-building-detection/blob/main/docs/pilot_proposal.md">pilot proposal</a>. Code: <a href="https://github.com/jimrie/eugene-building-detection/blob/main/src/change_detect.py"><code>src/change_detect.py</code></a>.</p>
+  </section>
+
+  <footer>
+    Imagery: Oregon Statewide Imagery Program 2018 and 2024, via Oregon Explorer. Built by Josie Imrie with Claude Code.
+  </footer>
+</main>
+
+<script>
+const NOTES = {
+  east_mountain: "A whole subdivision went in on a hillside that was mostly empty lots and trees in 2018. Nearly every finished house is caught. Houses that were still just framing at flight time aren't flagged, and the couple of flags on the construction site in the middle would need a reviewer's quick look.",
+  nelson_place: "The new townhouses along the new street are flagged, and so is the older house the street replaced. A few flags, like the ones on the far left, look like buildings that were already there in 2018 and the model missed that year. A reviewer would reject those.",
+  uo_campus: "The model calls the new residence hall complex rebuilt, since it sits where differently shaped buildings stood in 2018. The old Hayward Field grandstand shows as gone, but the new stadium's curved stands aren't picked up. Big, unusual roofs are a weak spot.",
+  downtown_riverfront: "The demolished EWEB warehouse is caught. The new apartment building next to it is missed entirely, another big flat roof the model doesn't recognize. That's the kind of miss a reviewer has to catch, and the kind of example the next round of training needs.",
+};
+const ORDER = ["east_mountain", "nelson_place", "uo_campus", "downtown_riverfront"];
+const KINDS = [["new", "New", "--new"], ["rebuilt", "Rebuilt", "--rebuilt"], ["gone", "Gone", "--gone"]];
+let data, site, pos = 50;
+
+const $ = id => document.getElementById(id);
+const pathD = r => "M" + r.map(p => p.join(",")).join("L") + "Z";
+
+function setPos(p) {
+  pos = Math.max(0, Math.min(100, p));
+  $("after").style.clipPath = `inset(0 0 0 ${pos}%)`;
+  $("divider").style.left = $("handle").style.left = pos + "%";
+  $("slider").value = pos;
+}
+
+function draw() {
+  const size = site.size, show = id => $(id).checked;
+  for (const [svgId, yr, kinds] of [["svg-before", "2018", ["gone", "gone_unconfirmed"]],
+                                    ["svg-after", "2024", ["new", "rebuilt", "new_unconfirmed"]]]) {
+    const svg = $(svgId);
+    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+    let html = "";
+    if (show("t-all")) html += site.outlines[yr].map(r => `<path class="all" d="${pathD(r)}"/>`).join("");
+    for (const c of site.changes) {
+      if (!kinds.includes(c.kind)) continue;
+      const rejected = c.kind.endsWith("_unconfirmed");
+      if (rejected ? !show("t-rejected") : !show("t-changes")) continue;
+      html += `<path class="${rejected ? "rejected" : c.kind}" d="${pathD(c.px)}"><title>${c.kind.replace("_unconfirmed", ", rejected by pixel check")} · ${c.area_m2} m²</title></path>`;
+    }
+    svg.innerHTML = html;
+  }
+}
+
+function select(id) {
+  site = data.sites.find(s => s.id === id);
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.id === id));
+  $("img-before").src = `${id}_2018.jpg`; $("img-before").alt = `${site.title}, 2018`;
+  $("img-after").src = `${id}_2024.jpg`;  $("img-after").alt = `${site.title}, 2024`;
+  $("title").textContent = site.title;
+  $("blurb").textContent = site.blurb;
+  $("note").textContent = NOTES[id] || "";
+  $("stats").innerHTML = KINDS.map(([k, label, v]) => {
+    const n = site.changes.filter(c => c.kind === k).length;
+    return `<li><b>${n}</b><span class="sw" style="border-color:var(${v});background:color-mix(in srgb, var(${v}) 20%, transparent)"></span>${label}</li>`;
+  }).join("");
+  draw();
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  data = d;
+  $("tabs").innerHTML = ORDER.map(id => {
+    const s = d.sites.find(x => x.id === id);
+    const n = s.changes.filter(c => !c.kind.endsWith("_unconfirmed")).length;
+    return `<button class="tab" role="tab" data-id="${id}">${s.title}<span class="n">${n}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => select(t.dataset.id));
+  select(ORDER[0]);
+  setPos(50);
+});
+
+const frame = $("frame");
+let dragging = false;
+const fromEvent = e => { const r = frame.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); };
+frame.addEventListener("pointerdown", e => { dragging = true; frame.setPointerCapture(e.pointerId); fromEvent(e); });
+frame.addEventListener("pointermove", e => dragging && fromEvent(e));
+frame.addEventListener("pointerup", () => dragging = false);
+$("slider").addEventListener("input", e => setPos(+e.target.value));
+["t-changes", "t-all", "t-rejected"].forEach(id => $(id).addEventListener("change", draw));
+</script>
+</body>
+</html>

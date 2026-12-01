@@ -78,6 +78,10 @@ These are automatic scores. My hand review covered v1's outlines, so v2 hasn't h
 
 ![v2 on the apartment tile, scored against connected blocks](results/v2/overlay_blocks_eugene_west_university_apartments.png)
 
+## Spin-off: what got built, 2018 to 2024
+
+The same v2 model, run on 2018 and 2024 imagery of four Eugene spots, flags new, rebuilt and demolished buildings. **[Open the before/after page](https://jimrie.github.io/eugene-building-detection/changes/)** and drag the slider. It finds the new East Mountain subdivision house by house, and it also misses a big new apartment building on the riverfront. Code: [`src/change_detect.py`](src/change_detect.py).
+
 ## Recommendation
 
 1. Agree on the building definition with the customer first. If one footprint per connected structure is acceptable, the apartment tile goes from 38% to 87% recall without touching the model.

@@ -26,7 +26,7 @@ from shapely.geometry import box
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICE = ("https://imagery.oregonexplorer.info/arcgis/rest/services/"
-           "OSIP_2024/OSIP_2024_WM/ImageServer/exportImage")
+           "OSIP_{year}/OSIP_{year}_WM/ImageServer/exportImage")
 EPSG = 26910
 TEST_TILES = {
     "eugene_west_university_apartments": (44.0447, -123.0793),
@@ -43,11 +43,11 @@ HEADERS = {"User-Agent": "eugene-building-detection/0.1 (portfolio project)"}
 to_utm = Transformer.from_crs(4326, EPSG, always_xy=True)
 
 
-def export(xmin, ymin, xmax, ymax, px, out: Path, bbox_sr: int = EPSG) -> dict:
+def export(xmin, ymin, xmax, ymax, px, out: Path, bbox_sr: int = EPSG, year: int = 2024) -> dict:
     """Request one image (output in UTM) and save it as GeoTIFF."""
     q = {"bbox": f"{xmin},{ymin},{xmax},{ymax}", "bboxSR": bbox_sr, "imageSR": EPSG,
          "size": f"{px},{px}", "format": "tiff", "pixelType": "U8", "f": "json"}
-    r = requests.get(SERVICE, params=q, headers=HEADERS, timeout=90)
+    r = requests.get(SERVICE.format(year=year), params=q, headers=HEADERS, timeout=90)
     r.raise_for_status()
     meta = r.json()
     if "href" not in meta:

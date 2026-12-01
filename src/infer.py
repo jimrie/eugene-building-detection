@@ -96,6 +96,26 @@ def merge_across_seams(records: list[dict]) -> list[Polygon]:
     return merged
 
 
+def detect_tile(tile: Image.Image, t: dict, cache_dir: Path, api_key: str, model_id: str):
+    """Run the model over a whole tile in overlapping crops. Returns (outlines in UTM, raw count)."""
+    records = []
+    for y0 in crop_starts(t["height"]):
+        for x0 in crop_starts(t["width"]):
+            crop = tile.crop((x0, y0, x0 + CROP, y0 + CROP))
+            result = predict(crop, cache_dir / f"crop_{x0}_{y0}.json", api_key, model_id)
+            for p in result.get("predictions", []):
+                pts = p.get("points") or []
+                if p.get("confidence", 0) < MIN_CONFIDENCE or len(pts) < 3:
+                    continue
+                # crop px -> tile px -> UTM
+                coords = [(t["xmin"] + (x0 + pt["x"]) * t["pixel_x"],
+                           t["ymax"] - (y0 + pt["y"]) * t["pixel_y"]) for pt in pts]
+                geom = Polygon(coords).buffer(0)  # repair self-intersections
+                if not geom.is_empty:
+                    records.append({"crop": (x0, y0), "geom": geom, "confidence": p["confidence"]})
+    return merge_across_seams(records), len(records)
+
+
 def main() -> None:
     load_dotenv(ROOT / ".env")
     api_key = os.getenv("ROBOFLOW_API_KEY")
@@ -108,31 +128,11 @@ def main() -> None:
 
     for name, t in georef.items():
         tile = Image.open(TILES_DIR / f"{name}.tif").convert("RGB")
-        records = []
-        for y0 in crop_starts(t["height"]):
-            for x0 in crop_starts(t["width"]):
-                crop = tile.crop((x0, y0, x0 + CROP, y0 + CROP))
-                cache = CACHE_DIR / model_id.replace("/", "__") / name / f"crop_{x0}_{y0}.json"
-                result = predict(crop, cache, api_key, model_id)
-                for p in result.get("predictions", []):
-                    pts = p.get("points") or []
-                    if p.get("confidence", 0) < MIN_CONFIDENCE or len(pts) < 3:
-                        continue
-                    # crop px -> tile px -> UTM
-                    coords = [
-                        (t["xmin"] + (x0 + pt["x"]) * t["pixel_x"],
-                         t["ymax"] - (y0 + pt["y"]) * t["pixel_y"])
-                        for pt in pts
-                    ]
-                    geom = Polygon(coords).buffer(0)  # repair self-intersections
-                    if not geom.is_empty:
-                        records.append({"crop": (x0, y0), "geom": geom,
-                                        "confidence": p["confidence"]})
-
-        merged = merge_across_seams(records)
+        merged, n_raw = detect_tile(tile, t, CACHE_DIR / model_id.replace("/", "__") / name,
+                                    api_key, model_id)
         gdf = gpd.GeoDataFrame({"geometry": merged}, crs=t["epsg"])
         gdf.to_file(OUT_DIR / f"{name}.geojson", driver="GeoJSON")
-        print(f"{name}: {len(records)} raw outlines -> {len(gdf)} after seam merge")
+        print(f"{name}: {n_raw} raw outlines -> {len(gdf)} after seam merge")
 
 
 if __name__ == "__main__":

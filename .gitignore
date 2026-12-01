@@ -6,3 +6,4 @@ results/cache/
 data/train/*.tif
 data/train/upload/
 results/prelabel_previews/
+data/changes/
